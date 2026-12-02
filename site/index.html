@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de usinagem</title>
+  <link rel="stylesheet" href="./estilo.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Calculadora de usinagem</h1>
+    <p>Informe a rotação e o avanço para converter as unidades do programa CNC.</p>
+    <form id="calculadora">
+      <label for="rpm">Rotação do fuso (RPM)</label>
+      <input id="rpm" name="rpm" inputmode="decimal" required placeholder="2000">
+      <label for="avanco">Avanço (mm/min)</label>
+      <input id="avanco" name="avanco" inputmode="decimal" required placeholder="400">
+      <small>Use vírgula ou ponto decimal. Digite sem separador de milhares.</small>
+      <button>Calcular</button>
+    </form>
+    <p id="resultado" role="status" aria-atomic="true">O resultado aparece aqui.</p>
+  </main>
+</body>
+</html>
