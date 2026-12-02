@@ -10,7 +10,10 @@ e abra [localhost:8000](http://localhost:8000). No Termux, o pacote Python
 fornece esse comando. No Windows, use `py` no lugar de `python3`.
 
 Exemplo: 2000 RPM e 400 mm/min resultam em 0,2 mm/volta. Selecione
-mm/volta e informe 0,2 para fazer a conversão inversa.
+mm/volta e informe 0,2 para fazer a conversão inversa. Para fresamento,
+preencha os dois campos opcionais. Com diâmetro efetivo de 10 mm e 4
+dentes efetivos, o mesmo exemplo resulta em 0,05 mm/dente e cerca de
+62,83 m/min de velocidade de corte.
 
 ## Rodar os testes
 

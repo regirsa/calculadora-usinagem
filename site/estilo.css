@@ -58,3 +58,12 @@ button {
   background: #fff0ec;
   border-color: #a32d20;
 }
+
+fieldset {
+  min-width: 0;
+  margin: .5rem 0 0;
+  border: 1px solid #d4dfe7;
+  border-radius: .45rem;
+}
+
+fieldset label { display: block; }
