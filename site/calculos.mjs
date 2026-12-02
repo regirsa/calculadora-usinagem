@@ -9,12 +9,17 @@ export function numeroPositivo(valor, nome) {
   return numero;
 }
 
-export function calcularAvanco(rotacao, avanco) {
+export function calcularAvanco(rotacao, avanco, unidade = "mm/min") {
   const rpm = numeroPositivo(rotacao, "o RPM");
   const entrada = numeroPositivo(avanco, "o avanço");
-  const mmPorVolta = entrada / rpm;
-  if (!Number.isFinite(mmPorVolta) || mmPorVolta <= 0) {
+  if (unidade !== "mm/min" && unidade !== "mm/volta") {
+    throw new Error("Escolha mm/min ou mm/volta.");
+  }
+
+  const mmPorMinuto = unidade === "mm/volta" ? entrada * rpm : entrada;
+  const mmPorVolta = unidade === "mm/min" ? entrada / rpm : entrada;
+  if (![mmPorMinuto, mmPorVolta].every((valor) => Number.isFinite(valor) && valor > 0)) {
     throw new Error("Os valores informados estão fora da faixa de cálculo.");
   }
-  return { mmPorMinuto: entrada, mmPorVolta };
+  return { mmPorMinuto, mmPorVolta };
 }
