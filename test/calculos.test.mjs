@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { calcularAvanco } from "../site/calculos.mjs";
+import { calcularAvanco, calcularFresamento } from "../site/calculos.mjs";
 
 test("converte 400 mm/min a 2000 RPM para 0,2 mm/volta", () => {
   assert.deepEqual(calcularAvanco("2000", "400"), {
@@ -25,4 +25,15 @@ test("converte 0,2 mm/volta a 2000 RPM para 400 mm/min", () => {
 
 test("recusa uma unidade desconhecida", () => {
   assert.throws(() => calcularAvanco("2000", "400", "cm/min"), /Escolha/);
+});
+
+test("calcula avanço por dente e velocidade de corte no fresamento", () => {
+  const resultado = calcularFresamento("2000", 0.2, "10", "4");
+  assert.equal(resultado.mmPorDente, 0.05);
+  assert.ok(Math.abs(resultado.metrosPorMinuto - 62.831853) < 0.000001);
+});
+
+test("recusa diâmetro faltante e número fracionário de dentes", () => {
+  assert.throws(() => calcularFresamento("2000", 0.2, "", "4"), /diâmetro/);
+  assert.throws(() => calcularFresamento("2000", 0.2, "10", "4,5"), /inteiro/);
 });

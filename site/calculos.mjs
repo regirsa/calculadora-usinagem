@@ -23,3 +23,19 @@ export function calcularAvanco(rotacao, avanco, unidade = "mm/min") {
   }
   return { mmPorMinuto, mmPorVolta };
 }
+
+export function calcularFresamento(rotacao, mmPorVolta, diametro, dentes) {
+  const rpm = numeroPositivo(rotacao, "o RPM");
+  const diametroEfetivo = numeroPositivo(diametro, "o diâmetro");
+  const dentesEfetivos = numeroPositivo(dentes, "o número de dentes");
+  if (!Number.isSafeInteger(dentesEfetivos)) {
+    throw new Error("Informe um número inteiro de dentes.");
+  }
+
+  const mmPorDente = mmPorVolta / dentesEfetivos;
+  const metrosPorMinuto = (Math.PI / 1000) * diametroEfetivo * rpm;
+  if (![mmPorDente, metrosPorMinuto].every((valor) => Number.isFinite(valor) && valor > 0)) {
+    throw new Error("Os valores informados estão fora da faixa de cálculo.");
+  }
+  return { mmPorDente, metrosPorMinuto };
+}
