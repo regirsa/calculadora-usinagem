@@ -9,7 +9,8 @@ Na raiz do projeto, rode `python3 -m http.server 8000 --bind 127.0.0.1 --directo
 e abra [localhost:8000](http://localhost:8000). No Termux, o pacote Python
 fornece esse comando. No Windows, use `py` no lugar de `python3`.
 
-Exemplo inicial: 2000 RPM e 400 mm/min resultam em 0,2 mm/volta.
+Exemplo: 2000 RPM e 400 mm/min resultam em 0,2 mm/volta. Selecione
+mm/volta e informe 0,2 para fazer a conversão inversa.
 
 ## Rodar os testes
 

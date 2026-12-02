@@ -14,7 +14,12 @@
     <form id="calculadora">
       <label for="rpm">Rotação do fuso (RPM)</label>
       <input id="rpm" name="rpm" inputmode="decimal" required placeholder="2000">
-      <label for="avanco">Avanço (mm/min)</label>
+      <label for="unidade">Unidade do avanço informado</label>
+      <select id="unidade" name="unidade">
+        <option value="mm/min">mm/min</option>
+        <option value="mm/volta">mm/volta</option>
+      </select>
+      <label for="avanco">Avanço</label>
       <input id="avanco" name="avanco" inputmode="decimal" required placeholder="400">
       <small>Use vírgula ou ponto decimal. Digite sem separador de milhares.</small>
       <button>Calcular</button>
